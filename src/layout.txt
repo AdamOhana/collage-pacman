@@ -1,0 +1,9 @@
+project/
+├── pacman_map.py        # (existing) map + DIST
+├── deep_q_bot.py        # (existing) Bot
+├── config.py            # constants and reward values
+├── logger.py            # log_episode
+├── entities.py          # Brick, Apple, Enemy
+├── actions.py           # handle_move, handle_shoot, danger_penalty
+├── renderer.py          # pygame setup, draw_frame, game_over screen
+└── train.py             # start_game loop + entry point
