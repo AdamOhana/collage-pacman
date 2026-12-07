@@ -51,6 +51,10 @@ save_dir = r"E:\projects\collage_pacman\logs"   # change this to your own folder
 - `episode_log.csv`: one line per episode with the episode number, steps survived, and score.
 - `pacman_checkpoint.pt`: model weights and episode counter. Training resumes from it on the next run. Delete it to start from scratch.
 
+### Starting from scratch
+
+The `logs` folder is included with this project and already contains a saved training log and a trained model checkpoint. If you want to test the code from the beginning, with no logs and no saved model, simply delete everything **inside** the `logs` folder (keep the folder itself). The next run will start training from episode 1.
+
 ## Running
 
 To run the project, run the script `deep_q_pacman.py`.
