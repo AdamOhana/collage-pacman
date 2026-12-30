@@ -30,7 +30,7 @@ Each step the bot picks one action: **move** or **shoot**, in one of four direct
 
 ## Setup
 
-Requires Python 3.10 or newer.
+Requires Python 3.10 or newer (the code uses `match` statements).
 
 ```
 python -m venv .venv

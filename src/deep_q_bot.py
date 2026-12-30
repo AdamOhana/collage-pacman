@@ -23,8 +23,8 @@ NUM_ACTIONS = 8      # 4 moves + 4 shoots
 
 # State layout: [health, enemy_dist, apple_dist] + 4 * [blocked, d_enemy, d_apple]
 #               + [ammo] + 4 * [enemy_in_line]
-STATE_SIZE = 3 + 4 * 3 + 1 + 4   # = 20
-AMMO_IDX = 3 + 4 * 3             # = 15, position of ammo in the state
+STATE_SIZE = 3 + 4 * 3 + 1 + 4   # 20
+AMMO_IDX = 3 + 4 * 3             # position of ammo in the state
 
 
 class Direction(str, Enum):

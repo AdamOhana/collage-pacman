@@ -10,7 +10,7 @@ def danger_penalty(enemy_dist):
 
 
 def handle_move(bot, direction, apples, enemies):
-    # distances BEFORE the move
+    # distances before the move
     here = DIST[(bot.x, bot.y)]
     apple_before = min(here[(a.x, a.y)] for a in apples)
     enemy_before = min(here[(e.x, e.y)] for e in enemies)
@@ -48,26 +48,26 @@ def handle_move(bot, direction, apples, enemies):
 
 
 def handle_shoot(bot, direction, apples, enemies, bricks, shot_traces):
-    # Safety net: select_action already masks shooting without ammo
+    # Safety net
     if bot.ammo <= 0:
         return R_NO_AMMO, 0, False
 
     bot.bot_dir = direction
     bot.ammo -= 1
 
-    # Was an enemy close BEFORE the shot?
+    # Was an enemy close?
     here = DIST[(bot.x, bot.y)]
     enemy_nearby = min(here[(e.x, e.y)] for e in enemies) < DANGER_RADIUS
 
-    # Hitscan: first enemy in the line of fire (stops at walls/edges)
+    # Hitscan shot in dir
     target, (end_x, end_y) = bot.trace_shot(direction)
 
-    # Remember the shot so it can be drawn for the next few steps
+    # Remember shots for rendering
     half = CELL // 2
     shot_traces.append([bot.x + half, bot.y + half, end_x + half, end_y + half, SHOT_LINE_STEPS])
 
     if target is not None:
-        target.random_tp(bricks, apples)                 # respawn anywhere valid
+        target.random_tp(bricks, apples)
         reward = R_KILL
         killed = True
     else:
